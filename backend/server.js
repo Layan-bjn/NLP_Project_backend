@@ -14,7 +14,13 @@ if (!process.env.HF_TOKEN) {
 
 const hf = new InferenceClient(process.env.HF_TOKEN);
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "https://nlp-project-lake.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:3000"
+  ]
+}));
 app.use(express.json());
 
 const SYSTEM_PROMPT = `
